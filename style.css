@@ -40,10 +40,12 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
     margin: 0;
+    overflow-x: hidden;
     background: var(--background);
     color: var(--text);
     font-family: Georgia, Helvetica, sans-serif;
@@ -227,6 +229,7 @@ h3 {
     align-items: center;
     gap: 8px;
 
+    min-height: 44px;
     padding: 8px 13px;
 
     border: 1px solid var(--border);
@@ -655,28 +658,71 @@ h3 {
 
     .navigation {
         min-height: 72px;
+        gap: 10px;
     }
 
     .nav-links {
-        gap: 15px;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px 12px;
     }
 
     .nav-links a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
         font-size: 0.72rem;
-    }
-
-    .nav-links a:nth-child(3) {
-        display: none;
     }
 
     .hero {
         min-height: auto;
-        padding-top: 140px;
-        padding-bottom: 90px;
+        padding-top: 115px;
+        padding-bottom: 70px;
+    }
+
+    .hero-grid {
+        gap: 45px;
+    }
+
+    .eyebrow {
+        margin-bottom: 24px;
+        font-size: 0.72rem;
+        line-height: 1.5;
     }
 
     .hero h1 {
-        font-size: clamp(3.7rem, 18vw, 6rem);
+        margin-bottom: 24px;
+        font-size: clamp(3.1rem, 16vw, 4.8rem);
+        line-height: 0.92;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-specialties {
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+
+    .hero-introduction {
+        margin-bottom: 28px;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .hero-contact {
+        gap: 8px;
+        margin-top: 28px;
+        padding-top: 18px;
+    }
+
+    .profile-link {
+        min-height: 44px;
+        padding: 8px 11px;
+        font-size: 0.78rem;
+    }
+
+    .hero-figure {
+        width: 100%;
     }
 
     .plot {
@@ -684,24 +730,24 @@ h3 {
     }
 
     .section {
-        padding-top: 95px;
-        padding-bottom: 95px;
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
     .section-label {
-    font-size: 2rem;
-    line-height: 1;
-    letter-spacing: 0.05em;
+        font-size: 1.75rem;
+        line-height: 1.1;
+        letter-spacing: 0.05em;
     }
 
     .section-heading {
         display: block;
-        margin-left: 0px;
-        margin-bottom: 55px;
+        margin-left: 0;
+        margin-bottom: 45px;
     }
 
     .section-heading h2 {
-        font-size: clamp(2.5rem, 11vw, 3.2rem);
+        font-size: clamp(2.35rem, 10vw, 3.2rem);
         line-height: 1.05;
     }
 
@@ -741,7 +787,42 @@ h3 {
     }
 
     .footer-content {
-        min-height: 90px;
+        min-height: 105px;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .navigation {
+        align-items: center;
+    }
+
+    .nav-links {
+        max-width: 260px;
+    }
+
+    .nav-links a {
+        font-size: 0.68rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.9rem, 15vw, 3.8rem);
+    }
+
+    .profile-link {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 22px 0;
     }
 }
 
@@ -770,11 +851,6 @@ main > .section:first-child {
 @media (max-width: 700px) {
     body:not(.home-page) main > .section:first-child {
         padding-top: 130px;
-    }
-
-    /* All three page links remain visible now that they are primary navigation. */
-    .nav-links a:nth-child(3) {
-        display: inline;
     }
 }
 
@@ -873,6 +949,11 @@ main > .section:first-child {
     .research-card-grid {
         grid-template-columns: 1fr;
         gap: 55px;
+    }
+
+    .research-card-image {
+        height: auto;
+        max-height: none;
     }
 }
 
@@ -999,109 +1080,34 @@ body.research-detail-page main > .research-detail-intro {
 
 .research-detail-figure {
     min-width: 0;
-    margin: 0;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
 }
 
 .research-detail-figure img {
-    display: block;
-
     width: 100%;
     height: auto;
     max-height: 520px;
     object-fit: contain;
-
-    /* Common appearance for all figures */
     background: white;
-    border: 1px solid var(--border-light);
     border-radius: 8px;
-    padding: 6px;
-}
-
-.copy-number-figure img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 600px;
-
-    background: white;
-    border: 1px solid var(--border-light);
-    border-radius: 8px;
-    padding: 6px;
-}
-
-/* Scientific figure captions */
-.research-detail-figure figcaption {
-    width: 100%;
-    max-width: none;
-    margin-top: 18px;
-
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    text-align: left;
-}
-
-.research-detail-figure figcaption strong {
-    color: var(--text);
-    font-weight: 600;
+    padding: 8px;
 }
 
 /* ============================================================
-   RESEARCH DETAIL — TABLET
+   18. RESEARCH DETAIL RESPONSIVE OVERRIDES
    ============================================================ */
 
-@media (max-width: 900px) {
-
+@media (max-width: 1000px) {
     .research-detail-grid,
     .research-detail-grid-reverse {
         grid-template-columns: 1fr;
-        gap: 55px;
+        gap: 42px;
     }
-
-    /* Keep text before its image when sections stack. */
-    .research-detail-grid-reverse .research-detail-text {
-        order: 1;
-    }
-
-    .research-detail-grid-reverse .research-detail-figure {
-        order: 2;
-    }
-
-    .research-detail-figure img {
-        width: auto;
-        max-width: 100%;
-        max-height: 430px;
-    }
-}
-
-
-/* ============================================================
-   RESEARCH DETAIL — MOBILE
-   ============================================================ */
-
-.research-summary-screen {
-    width: 100%;
-    min-height: 100vh;
-    min-height: 100svh;
-
-    display: flex;
-    align-items: center;
-
-    background: var(--background);
-    border-bottom: 1px solid var(--border);
 }
 
 @media (max-width: 700px) {
-
     body.research-detail-page main > .research-detail-intro {
-        min-height: 100vh;
-        min-height: 100svh;
-        padding-top: 110px;
+        min-height: auto;
+        padding-top: 130px;
         padding-bottom: 70px;
     }
 
@@ -1113,14 +1119,26 @@ body.research-detail-page main > .research-detail-intro {
         font-size: clamp(2.7rem, 12vw, 4.2rem);
     }
 
+    .research-detail-page .section-label {
+        font-size: 1.75rem;
+        line-height: 1.1;
+        letter-spacing: 0.05em;
+    }
+
     .research-detail-summary p,
     .research-detail-text p {
         font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .research-detail-text h2 {
+        margin-bottom: 24px;
+        font-size: clamp(2rem, 9vw, 3rem);
     }
 
     .research-detail-grid,
     .research-detail-grid-reverse {
-        gap: 42px;
+        gap: 34px;
     }
 
     .research-detail-figure img {
