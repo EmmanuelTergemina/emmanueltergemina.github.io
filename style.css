@@ -520,13 +520,20 @@ h3 {
 }
 
 @media (max-width: 768px) {
-    .about-layout {
+    .about-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
 
+    .about-lead p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+    }
+
     .about-photo img {
-        max-width: 280px;
+        width: 100%;
+        max-width: none;
+        height: auto;
     }
 }
 
