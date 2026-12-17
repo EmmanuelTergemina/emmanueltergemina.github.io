@@ -1005,7 +1005,7 @@ main > .section:first-child {
    More specific than the generic standalone-page rule:
    body:not(.home-page) main > .section:first-child
 */
-body.research-detail-page main > .research-detail-intro {
+body.research-detail-page main > .research-summary-screen {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
