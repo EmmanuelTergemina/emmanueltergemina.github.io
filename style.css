@@ -1126,6 +1126,14 @@ body.research-detail-page main > .research-summary-screen {
         grid-template-columns: 1fr;
         gap: 42px;
     }
+
+    .research-detail-text {
+        order: 1;
+    }
+
+    .research-detail-figure {
+        order: 2;
+    }
 }
 
 @media (max-width: 700px) {
